@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mail Flag installer</title>
+<meta name="description" content="Flash the Mail Flag firmware onto an ESP32 board straight from your browser.">
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --text: #1d2430; --muted: #5c6675; --line: #dfe3e9;
+    --accent: #2f6fde; --accent-text: #ffffff; --note: #fff6dc; --note-line: #ecd48a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12161c; --card: #1b2129; --text: #e6e9ee; --muted: #9aa4b2; --line: #2c3440;
+      --accent: #5b93f0; --accent-text: #0d1117; --note: #2a2516; --note-line: #5c4d22;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 880px; margin: 0 auto; padding: 40px 20px 60px; }
+  header { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 28px; }
+  header img { width: 256px; max-width: 100%; image-rendering: pixelated; border-radius: 6px; }
+  h1 { margin: 0 0 6px; font-size: 2rem; }
+  h2 { font-size: 1.2rem; margin: 36px 0 12px; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--muted); }
+  a { color: var(--accent); }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; }
+  .note { background: var(--note); border: 1px solid var(--note-line); border-radius: 8px; padding: 12px 16px; }
+  .boards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  .board { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px;
+           display: flex; flex-direction: column; gap: 6px; }
+  .board h3 { margin: 0; font-size: 1.05rem; }
+  .board .meta { color: var(--muted); font-size: .9rem; }
+  .board .actions { margin-top: auto; padding-top: 10px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  button.install { background: var(--accent); color: var(--accent-text); border: 0; border-radius: 6px;
+                   padding: 9px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+  button.install:hover { filter: brightness(1.08); }
+  ol { padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  footer { margin-top: 44px; color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="splash.gif" alt="The Mail Flag screen: a letter flies in and uncovers the word Mailbox">
+    <div>
+      <h1>Mail Flag</h1>
+      <p class="muted">A little mailbox whose flag goes up when real email arrives. Flash it onto an ESP32 board right here, from your browser.</p>
+      <p class="muted">Firmware version {{VERSION}}</p>
+    </div>
+  </header>
+
+  <p class="note"><b>Use Chrome or Edge on a computer.</b> Flashing from the browser needs Web Serial, which Firefox, Safari and phones don't have.</p>
+
+  <h2>1. Pick your board and install</h2>
+  <p>Connect the board with a USB cable that carries data, then click <b>Install</b> and choose its port. For a board that ran other firmware before, tick <b>Erase device</b> when asked.</p>
+
+  <div class="boards">
+    <section class="board">
+      <h3>Seeed Studio XIAO ESP32S3</h3>
+      <div class="meta">ESP32-S3 · settings at <code>mailbox-s3.local</code></div>
+      <div class="meta">Clip on the antenna that came with it.</div>
+      <div class="actions">
+        <esp-web-install-button manifest="firmware/xiao_s3.json"><button slot="activate" class="install">Install</button></esp-web-install-button>
+        <a href="{{REPO_URL}}/blob/main/docs/pinout-xiao-esp32s3.md">Wiring</a>
+      </div>
+    </section>
+    <section class="board">
+      <h3>ESP32-C3 SuperMini</h3>
+      <div class="meta">ESP32-C3 · settings at <code>mailbox-c3.local</code></div>
+      <div class="meta">Lower Wi-Fi power for its weak antenna.</div>
+      <div class="actions">
+        <esp-web-install-button manifest="firmware/supermini.json"><button slot="activate" class="install">Install</button></esp-web-install-button>
+        <a href="{{REPO_URL}}/blob/main/docs/pinout-esp32c3-supermini.md">Wiring</a>
+      </div>
+    </section>
+    <section class="board">
+      <h3>Seeed Studio XIAO ESP32C3</h3>
+      <div class="meta">ESP32-C3 · settings at <code>mailbox-xc3.local</code></div>
+      <div class="meta">Clip on the antenna that came with it.</div>
+      <div class="actions">
+        <esp-web-install-button manifest="firmware/xiao_c3.json"><button slot="activate" class="install">Install</button></esp-web-install-button>
+        <a href="{{REPO_URL}}#2-wiring">Wiring</a>
+      </div>
+    </section>
+    <section class="board">
+      <h3>ESP32-C3-DevKitM-1</h3>
+      <div class="meta">ESP32-C3 · settings at <code>mailbox-devkit.local</code></div>
+      <div class="actions">
+        <esp-web-install-button manifest="firmware/devkitm.json"><button slot="activate" class="install">Install</button></esp-web-install-button>
+        <a href="{{REPO_URL}}#2-wiring">Wiring</a>
+      </div>
+    </section>
+  </div>
+
+  <p class="muted" style="margin-top:14px">No port shows up? Hold the board's <b>BOOT</b> button (<b>B</b> on the XIAO), tap <b>RESET</b> (<b>R</b>), let go of BOOT and try again.</p>
+
+  <h2>2. Set it up</h2>
+  <ol>
+    <li>After flashing, the board opens a Wi-Fi hotspot called <code>MailFlag-XXXX</code>. Its password is on the screen, or in the installer's <b>Logs &amp; Console</b>.</li>
+    <li>Join that hotspot with your phone. The setup page opens by itself, or go to <code>http://192.168.4.1</code>. Choose your home Wi-Fi (2.4 GHz).</li>
+    <li>Back on your home Wi-Fi, open the settings page for your board (for example <code>http://mailbox-s3.local</code>), create a password and add your mail account.</li>
+  </ol>
+  <p>The full guide, with Gmail app passwords and Outlook sign-in, is in the <a href="{{REPO_URL}}#readme">README</a>.</p>
+
+  <footer>
+    Source code: <a href="{{REPO_URL}}">{{REPO_URL}}</a>. Installer by <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a>.
+  </footer>
+</main>
+</body>
+</html>

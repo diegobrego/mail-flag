@@ -1,0 +1,8 @@
+# 4 MB flash: two app slots (room for OTA updates later) and a 192 KB NVS for accounts and tokens.
+# PlatformIO's Arduino upload always writes otadata at 0xe000 and the app at 0x10000,
+# so those two must stay where they are. The NVS sits at the end instead of at 0x9000.
+# Name,   Type, SubType, Offset,   Size
+otadata,  data, ota,     0xe000,   0x2000
+app0,     app,  ota_0,   0x10000,  0x1E0000
+app1,     app,  ota_1,   0x1F0000, 0x1E0000
+nvs,      data, nvs,     0x3D0000, 0x30000
