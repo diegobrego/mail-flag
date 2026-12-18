@@ -321,3 +321,7 @@ tools/build_installer.py  builds every board and bundles the installer site
 ```
 
 The firmware builds on the official PlatformIO ESP32 platform (Arduino core 2.0.17). The code is also written to compile on Arduino core 3.x (the community "pioarduino" platform). On Windows, though, the first install of that platform updates PlatformIO's own Python environment while PlatformIO is running, and it can break it. If you try it, do it with VS Code closed, from a terminal.
+
+## License
+
+Mail Flag is released under the [MIT License](LICENSE). The firmware images on the installer page also contain these libraries, each under its own license: [Arduino-ESP32](https://github.com/espressif/arduino-esp32) (LGPL-2.1), [ESPAsyncWebServer and AsyncTCP](https://github.com/ESP32Async) (LGPL-3.0), [U8g2](https://github.com/olikraus/u8g2) (BSD-2-Clause) and [ArduinoJson](https://github.com/bblanchon/ArduinoJson) (MIT). Everything needed to rebuild them is in this repository.
